@@ -173,6 +173,7 @@ function getCookieOptions(httpOnly) {
         httpOnly,
         secure: IS_PROD,
         sameSite: IS_PROD ? "none" : "lax",
+        partitioned: IS_PROD,
         maxAge: COOKIE_MAX_AGE_MS,
         path: "/",
     };
