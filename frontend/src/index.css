@@ -1,0 +1,155 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    color: var(--color-content-primary);
+    background-color: var(--color-surface-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-block-size: 100svh;
+    background-color: var(--color-surface-canvas);
+    color: var(--color-content-primary);
+    overflow-x: clip;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
+}
+
+@layer components {
+  .app-container {
+    inline-size: min(100% - (var(--container-gutter) * 2), var(--container-max));
+    margin-inline: auto;
+  }
+
+  .app-section {
+    padding-block: var(--space-section-y);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    gap: var(--space-grid-gap);
+  }
+
+  .note-card-wrapper {
+    container-type: inline-size;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    min-inline-size: 0;
+  }
+
+  .note-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0.625rem;
+    min-inline-size: 0;
+    padding-block: 1rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--color-border-default);
+    }
+  }
+
+  @container (min-width: 18rem) {
+    .note-card {
+      padding-block: 1.25rem;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-content-icon);
+    transition: color 150ms ease, background-color 150ms ease;
+
+    &:hover {
+      color: var(--color-brand-primary);
+      background-color: var(--color-surface-hover);
+    }
+  }
+
+  .app-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-bottom));
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+    background-color: var(--color-surface-overlay);
+    backdrop-filter: blur(2px);
+    overflow-y: auto;
+  }
+
+  .app-modal-content {
+    position: relative;
+    inline-size: 100%;
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+    padding-block: clamp(1.25rem, 3vw, 1.75rem);
+    padding-inline: clamp(1.25rem, 3vw, 1.75rem);
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
